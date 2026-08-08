@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+
+<html lang="en-US" xml:lang="en-US">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="RIFanalysis package authors" />
+
+<meta name="date" content="2026-03-08" />
+
+<title>RIFanalysis Workflow: Multi-Group Comparison</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">RIFanalysis Workflow: Multi-Group
+Comparison</h1>
+<h3 class="subtitle">Datasets without a <code>Type</code> Variable (Z2
+and Z3)</h3>
+<h4 class="author">RIFanalysis package authors</h4>
+<h4 class="date">03/08/26</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+<li><a href="#methodological-foundation" id="toc-methodological-foundation">Methodological foundation</a></li>
+<li><a href="#workflow-overview" id="toc-workflow-overview">Workflow
+overview</a></li>
+<li><a href="#load-the-package" id="toc-load-the-package">Load the
+package</a></li>
+<li><a href="#input-datasets" id="toc-input-datasets">Input
+datasets</a></li>
+<li><a href="#user-defined-objects" id="toc-user-defined-objects">User-defined objects</a></li>
+<li><a href="#descriptive-zipf-analysis" id="toc-descriptive-zipf-analysis">Descriptive Zipf analysis</a></li>
+<li><a href="#z2-multi-group-power-law-estimation-and-rif-comparison" id="toc-z2-multi-group-power-law-estimation-and-rif-comparison">Z2:
+Multi-Group Power-Law Estimation and RIF Comparison</a></li>
+<li><a href="#z3-rif-visualization" id="toc-z3-rif-visualization">Z3:
+RIF Visualization</a></li>
+<li><a href="#advanced-usage" id="toc-advanced-usage">Advanced
+usage</a></li>
+</ul>
+</div>
+
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+<div id="introduction" class="section level1">
+<h1>Introduction</h1>
+<p>This vignette demonstrates the standard workflow for
+<strong>comparing two or more groups</strong> when the input datasets do
+<strong>not</strong> contain a <strong><code>Type</code></strong>
+variable. Other vignettes describe the workflow for single-group
+analyses and for multi-group comparisons with a
+<strong><code>Type</code></strong> variable.</p>
+<p>Starting from two or more datasets containing observed frequencies,
+the workflow prepares each dataset independently, fits discrete
+power-law models, computes the Relative Importance Factor (RIF), and
+generates publication-ready comparative tables and visualizations.</p>
+<p>Most users will only need the high-level workflow functions described
+in this vignette. The <strong>Advanced usage</strong> section introduces
+lower-level functions for users who require additional
+customization.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</div>
+<div id="methodological-foundation" class="section level1">
+<h1>Methodological foundation</h1>
+<p>The methods implemented in the
+<strong><code>RIFanalysis</code></strong> package are based on the
+following publication:</p>
+<p><a href="https://www.mdpi.com/2227-7390/14/6/966">Llinas, B.,
+Padilla, J., Llinas, H., Frydenlund, E., &amp; Palacio, K. (2026).
+<em>Modeling Rank Distribution and the Relative Importance Factor Index
+in Discrete Power-Law Models: Application to Social Resilience Using the
+Scopus Database</em>. Mathematics, 14(6), 966.</a>.</p>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</div>
+<div id="workflow-overview" class="section level1">
+<h1>Workflow overview</h1>
+<p>The complete analysis is organized into three main stages. First,
+each input dataset is standardized independently using
+<strong><code>rif_prepare()</code></strong>. Next,
+<strong><code>rif_workflow_z2()</code></strong> fits the discrete
+power-law models, computes the RIF measures for each group, and
+constructs the comparative RIF results. Finally,
+<strong><code>rif_workflow_z3()</code></strong> generates
+publication-ready visualizations from the combined results.</p>
+<pre class="text"><code>             Group 1 dataset       Group 2 dataset
+                    │                     │
+                    ▼                     ▼
+             rif_prepare()         rif_prepare()
+                    │                     │
+                    └──────────┬──────────┘
+                               ▼
+                      rif_workflow_z2()
+                               │
+                ┌──────────────┼──────────────┐
+                ▼              ▼              ▼
+          Power-law fits   RIF comparison   Excel files
+                               │
+                               ▼
+                      rif_workflow_z3()
+                               │
+                ┌──────────────┼──────────────┐
+                ▼              ▼              ▼
+         RIF matrices   RIF networks   Publication-ready figures</code></pre>
+<p>The workflow consists of the following steps:</p>
+<ol style="list-style-type: decimal">
+<li><p>Define user-specific objects and input parameters.</p></li>
+<li><p>Import and prepare the datasets.</p></li>
+<li><p>Fit discrete power-law models for each group.</p></li>
+<li><p>Compute group-specific and comparative RIF measures.</p></li>
+<li><p>Generate comparative tables and graphical outputs.</p></li>
+<li><p>Export results to Excel and image files.</p></li>
+</ol>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</div>
+<div id="load-the-package" class="section level1">
+<h1>Load the package</h1>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">library</span>(RIFanalysis)</span></code></pre></div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</div>
+<div id="input-datasets" class="section level1">
+<h1>Input datasets</h1>
+<p>The comparative analysis begins by importing the datasets
+representing the groups to be compared. Each dataset should contain
+variables identifying the factors (or topics), their short labels, and
+their observed frequencies. The example below uses two datasets,
+although the comparative workflow may be extended to additional groups
+when supported by the corresponding function. The datasets should
+contain the same variables and represent comparable groups, since they
+will be analyzed jointly by
+<strong><code>rif_workflow_z2()</code></strong>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>data_gr1 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;0_data_gr1.csv&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>data_gr2 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;0_data_gr2.csv&quot;</span>)</span></code></pre></div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</div>
+<div id="user-defined-objects" class="section level1">
+<h1>User-defined objects</h1>
+<p>Before running the workflow, define the objects that specify variable
+names, group labels, plot labels, output directories, and other
+user-specific settings. Most of these values can be left unchanged, but
+they may be customized for different applications.</p>
+<p>Because the datasets used in this vignette do not contain
+<strong><code>Group</code></strong> or
+<strong><code>Type</code></strong> variables, the objects
+<strong><code>gr_value_name1</code></strong>,
+<strong><code>gr_value_name2</code></strong>,
+<strong><code>var_type_value_name1</code></strong>, and
+<strong><code>var_type_value_name2</code></strong> do not refer to
+columns in the original datasets. Instead, they define labels assigned
+during the data preparation step through the
+<strong><code>group_value</code></strong> and
+<strong><code>type_value</code></strong> arguments of
+<strong><code>rif_prepare()</code></strong>.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Review required variable names (ALWAYS verify them in the dataset)</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>fact_lbl_prefix1        <span class="ot">&lt;-</span> <span class="st">&quot;gr1T&quot;</span>                <span class="co"># Choose according to your needs (gr=group, T=topic, C=concept, F=factor, I=index, etc.) </span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>var_factor_name1        <span class="ot">&lt;-</span> <span class="st">&quot;factor&quot;</span>              <span class="co"># Long/original FACTOR variable</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>var_factor_small1       <span class="ot">&lt;-</span> <span class="st">&quot;factor_small&quot;</span>        <span class="co"># Short FACTOR variable</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>var_factor_label_small1 <span class="ot">&lt;-</span> <span class="st">&quot;factor_label_small&quot;</span>  <span class="co"># FACTOR_label_small variable</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>var_count_name1         <span class="ot">&lt;-</span> <span class="st">&quot;count&quot;</span>               <span class="co"># COUNT variable</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>fact_lbl_prefix2        <span class="ot">&lt;-</span> <span class="st">&quot;gr2T&quot;</span>                <span class="co"># Choose according to your needs (gr=group, T=topic, C=concept, F=factor, I=index, etc.) </span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>var_factor_name2        <span class="ot">&lt;-</span> <span class="st">&quot;factor&quot;</span>              <span class="co"># Long/original FACTOR variable</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>var_factor_small2       <span class="ot">&lt;-</span> <span class="st">&quot;factor_small&quot;</span>        <span class="co"># Short FACTOR variable</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>var_factor_label_small2 <span class="ot">&lt;-</span> <span class="st">&quot;factor_label_small&quot;</span>  <span class="co"># FACTOR_label_small variable</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>var_count_name2         <span class="ot">&lt;-</span> <span class="st">&quot;count&quot;</span>               <span class="co"># COUNT variable</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co"># Assign a common Type label to all observations because the datasets do not contain a Type variable.</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>var_type_value_name1  <span class="ot">&lt;-</span> <span class="st">&quot;corpus_type&quot;</span>  <span class="co"># Option B (abstract, index, etc.)</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a>var_type_value_name2  <span class="ot">&lt;-</span> <span class="st">&quot;corpus_type&quot;</span>  <span class="co"># Option B (abstract, index, etc.)</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co"># Assign labels identifying the groups to be compared.</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>gr_value_name1  <span class="ot">&lt;-</span> <span class="st">&quot;gr1_NAME&quot;</span>  <span class="co"># Change (Colombia, Greece, Blue Economy, etc.)</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a>gr_value_name2  <span class="ot">&lt;-</span> <span class="st">&quot;gr2_NAME&quot;</span>  <span class="co"># Change (Colombia, Greece, Blue Economy, etc.)</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#prefix_name &lt;- paste0(gr_name, &quot;_&quot;)</span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co">#________________________________________________________________________</span></span>
+<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a></span>
+<span id="cb4-26"><a href="#cb4-26" tabindex="-1"></a><span class="co"># If desired, change axis title  for RIF matrices (Topic, Concept, Factor, etc.) and labels. </span></span>
+<span id="cb4-27"><a href="#cb4-27" tabindex="-1"></a><span class="co"># IN rif_workflow_z3, SEE plot_matrix.R FUNCTION:</span></span>
+<span id="cb4-28"><a href="#cb4-28" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" tabindex="-1"></a><span class="co"># Axis title: </span></span>
+<span id="cb4-30"><a href="#cb4-30" tabindex="-1"></a>x_title_name  <span class="ot">&lt;-</span>  <span class="st">&quot;s: CHANGE_NAME at rank s&quot;</span> <span class="co"># default: Concept</span></span>
+<span id="cb4-31"><a href="#cb4-31" tabindex="-1"></a>y_title_name  <span class="ot">&lt;-</span>  <span class="st">&quot;r: CHANGE_NAME at rank r&quot;</span> <span class="co"># default: Concept</span></span>
+<span id="cb4-32"><a href="#cb4-32" tabindex="-1"></a><span class="co"># Axis labels:  </span></span>
+<span id="cb4-33"><a href="#cb4-33" tabindex="-1"></a>factor_r_label_col_name <span class="ot">&lt;-</span> <span class="st">&quot;Factor_label&quot;</span> <span class="co"># default: factor_r_label_col = NULL</span></span>
+<span id="cb4-34"><a href="#cb4-34" tabindex="-1"></a>factor_s_label_col_name <span class="ot">&lt;-</span> <span class="st">&quot;Factor_label&quot;</span> <span class="co"># default: factor_s_label_col = NULL</span></span>
+<span id="cb4-35"><a href="#cb4-35" tabindex="-1"></a></span>
+<span id="cb4-36"><a href="#cb4-36" tabindex="-1"></a><span class="co">#________________________________________________________________________</span></span>
+<span id="cb4-37"><a href="#cb4-37" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb4-38"><a href="#cb4-38" tabindex="-1"></a><span class="co"># Customize titles for power-law plots generated by rif_workflow_z2() and plot_zipf().</span></span>
+<span id="cb4-39"><a href="#cb4-39" tabindex="-1"></a><span class="co"># Title default is &quot;Observed and theoretical Zipf distributions...&quot;</span></span>
+<span id="cb4-40"><a href="#cb4-40" tabindex="-1"></a>title_plotzipf_gr1_c2 <span class="ot">&lt;-</span> <span class="st">&quot;GROUPNAME1&quot;</span> <span class="co"># Change if desired</span></span>
+<span id="cb4-41"><a href="#cb4-41" tabindex="-1"></a>title_plotzipf_gr2_c2 <span class="ot">&lt;-</span> <span class="st">&quot;GROUPNAME2&quot;</span> <span class="co"># Change if desired</span></span>
+<span id="cb4-42"><a href="#cb4-42" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" tabindex="-1"></a>x_title_plotzipf_c2   <span class="ot">&lt;-</span> <span class="st">&quot;Position&quot;</span>  <span class="co"># Change if desired (default=&quot;Rank&quot;)</span></span>
+<span id="cb4-44"><a href="#cb4-44" tabindex="-1"></a>y_title_plotzipf_c2   <span class="ot">&lt;-</span> <span class="st">&quot;Frequency&quot;</span> <span class="co"># Change if desired (default=&quot;Count&quot;)</span></span>
+<span id="cb4-45"><a href="#cb4-45" tabindex="-1"></a></span>
+<span id="cb4-46"><a href="#cb4-46" tabindex="-1"></a><span class="co">#________________________________________________________________________</span></span>
+<span id="cb4-47"><a href="#cb4-47" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb4-48"><a href="#cb4-48" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" tabindex="-1"></a><span class="co"># Change custom file names (if desired)</span></span>
+<span id="cb4-50"><a href="#cb4-50" tabindex="-1"></a>file_prefix_no_title     <span class="ot">&lt;-</span> <span class="st">&quot;zipf_notitle&quot;</span></span>
+<span id="cb4-51"><a href="#cb4-51" tabindex="-1"></a>file_prefix_yes_title_c1 <span class="ot">&lt;-</span> <span class="st">&quot;zipf_yestitle_c1&quot;</span></span>
+<span id="cb4-52"><a href="#cb4-52" tabindex="-1"></a>file_prefix_yes_title_c2 <span class="ot">&lt;-</span> <span class="st">&quot;zipf_yestitle_c2&quot;</span></span>
+<span id="cb4-53"><a href="#cb4-53" tabindex="-1"></a></span>
+<span id="cb4-54"><a href="#cb4-54" tabindex="-1"></a><span class="co"># Change output directories (if desired)</span></span>
+<span id="cb4-55"><a href="#cb4-55" tabindex="-1"></a>output_dir_personal   <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;Z0_personal&quot;</span>)</span>
+<span id="cb4-56"><a href="#cb4-56" tabindex="-1"></a>output_dir_comparison <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;Z2_RIF_comparison&quot;</span>)</span>
+<span id="cb4-57"><a href="#cb4-57" tabindex="-1"></a>output_dir_visual     <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;Z3_RIF_visual&quot;</span>)</span></code></pre></div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</div>
+<div id="descriptive-zipf-analysis" class="section level1">
+<h1>Descriptive Zipf analysis</h1>
+<p>Each dataset must be prepared independently before running the
+comparative workflow. The <strong><code>rif_prepare()</code></strong>
+function validates the input data, assigns Zipf ranks, and creates the
+standardized tables required by
+<strong><code>rif_workflow_z2()</code></strong>.</p>
+<p>The resulting objects, <strong><code>rif_data1</code></strong> and
+<strong><code>rif_data2</code></strong>, represent the prepared datasets
+for Groups 1 and 2, respectively.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>rif_data1 <span class="ot">&lt;-</span> <span class="fu">rif_prepare</span>(<span class="at">data=</span> data_gr1, </span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>    <span class="at">factor_col =</span> var_factor_name1,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>    <span class="at">count_col =</span> var_count_name1,</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>    <span class="at">factor_small_col =</span> var_factor_small1,</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>    <span class="at">group_col =</span> <span class="cn">NULL</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>    <span class="at">type_col =</span> <span class="cn">NULL</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>    <span class="at">group_value =</span> gr_value_name1,</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>    <span class="at">type_value =</span> var_type_value_name1,</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>    <span class="at">prefix =</span> fact_lbl_prefix1,</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>    <span class="at">factor_small_label_style =</span> <span class="st">&quot;inline&quot;</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>rif_data1</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="fu">names</span>(rif_data1)</span></code></pre></div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>rif_data2 <span class="ot">&lt;-</span> <span class="fu">rif_prepare</span>(<span class="at">data=</span> data_gr2, </span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>    <span class="at">factor_col =</span> var_factor_name2,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>    <span class="at">count_col =</span> var_count_name2,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>    <span class="at">factor_small_col =</span> var_factor_small2,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>    <span class="at">group_col =</span> <span class="cn">NULL</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>    <span class="at">type_col =</span> <span class="cn">NULL</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>    <span class="at">group_value =</span> gr_value_name2,</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>    <span class="at">type_value =</span> var_type_value_name2,</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>    <span class="at">prefix =</span> fact_lbl_prefix2,</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>    <span class="at">factor_small_label_style =</span> <span class="st">&quot;inline&quot;</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>rif_data2</span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="fu">names</span>(rif_data2)</span></code></pre></div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</div>
+<div id="z2-multi-group-power-law-estimation-and-rif-comparison" class="section level1">
+<h1>Z2: Multi-Group Power-Law Estimation and RIF Comparison</h1>
+<p>The comparative workflow is executed with
+<strong><code>rif_workflow_z2()</code></strong>. This function fits the
+discrete power-law model separately for each group, computes the
+corresponding RIF measures, constructs the comparative RIF results,
+generates diagnostic plots, and exports the resulting tables and
+figures.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>z2 <span class="ot">&lt;-</span> <span class="fu">rif_workflow_z2</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>    <span class="at">rif_data1 =</span> rif_data1,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>    <span class="at">rif_data2 =</span> rif_data2,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>    <span class="at">alpha_zipf =</span> <span class="dv">1</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>    <span class="at">no_of_sims =</span> <span class="dv">1000</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    <span class="at">threads =</span> <span class="dv">8</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="at">seed =</span> <span class="dv">123</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>    <span class="at">bootstrap_engine =</span> <span class="st">&quot;poweRlaw&quot;</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>    <span class="at">output_dir =</span> output_dir_comparison,</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>    <span class="at">plot_formats =</span> <span class="fu">c</span>(<span class="st">&quot;png&quot;</span>, <span class="st">&quot;pdf&quot;</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>    )</span></code></pre></div>
+<p>The workflow returns a single object containing both the individual
+analyses for each group and the combined comparative results. The table
+below summarizes its most important components.</p>
+<table>
+<colgroup>
+<col width="30%" />
+<col width="70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Component</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>input1</code>, <code>input2</code></td>
+<td align="left">Original input objects for Groups 1 and 2.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>data1</code>, <code>data2</code></td>
+<td align="left">Prepared datasets returned by
+<code>rif_prepare()</code>.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>zipf1</code>, <code>zipf2</code></td>
+<td align="left">Descriptive Zipf tables for each group.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>analysis1</code>, <code>analysis2</code></td>
+<td align="left">Power-law estimation and intermediate analysis results
+for each group.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>rif_results1</code>,
+<code>rif_results2</code></td>
+<td align="left">Complete group-specific RIF results.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>rif_comparison</code></td>
+<td align="left">Combined object containing the comparative RIF
+results.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>plots</code></td>
+<td align="left">Group-specific plots generated by the workflow.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>files</code></td>
+<td align="left">Paths to exported Excel files and graphical
+outputs.</td>
+</tr>
+</tbody>
+</table>
+<p>The following commands illustrate how to access the principal
+components.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>z2<span class="sc">$</span>input1</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>z2<span class="sc">$</span>input2</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>z2<span class="sc">$</span>data1</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>z2<span class="sc">$</span>data2</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>z2<span class="sc">$</span>zipf1</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>z2<span class="sc">$</span>zipf2</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>z2<span class="sc">$</span>analysis1</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>z2<span class="sc">$</span>analysis2</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>z2<span class="sc">$</span>rif_results1</span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a>z2<span class="sc">$</span>rif_results2</span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>z2<span class="sc">$</span>rif_comparison</span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>z2<span class="sc">$</span>plots</span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>z2<span class="sc">$</span>files</span></code></pre></div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</div>
+<div id="z3-rif-visualization" class="section level1">
+<h1>Z3: RIF Visualization</h1>
+<p>The <strong><code>rif_workflow_z3()</code></strong> function
+generates publication-ready comparative visualizations from
+<strong><code>z2$rif_comparison</code></strong>. In this example, the
+combined results are used to create RIF matrices and networks
+representing relationships across the analyzed groups.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">rif_workflow_z3</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="at">x =</span> z2<span class="sc">$</span>rif_comparison,</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">scope =</span> <span class="st">&quot;combined&quot;</span>, </span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="at">plot_types =</span> <span class="fu">c</span>(<span class="st">&quot;matrix&quot;</span>, <span class="st">&quot;network&quot;</span>),</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="at">formats =</span> <span class="fu">c</span>(<span class="st">&quot;png&quot;</span>, <span class="st">&quot;pdf&quot;</span>),</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="co">#plot_types = &quot;matrix&quot;,</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="at">output_dir =</span> output_dir_visual,</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>  </span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>  <span class="co">#SEE plot_matrix.R FUNCTION:</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>  <span class="at">matrix_args =</span> <span class="fu">list</span>(</span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>    <span class="co">#factor_r_label_col = factor_r_label_col_name,</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>    <span class="at">factor_s_label_col =</span> factor_s_label_col_name,</span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>    <span class="at">x_title =</span> x_title_name,</span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>    <span class="at">y_title =</span> y_title_name </span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>    )</span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>)</span></code></pre></div>
+<!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+<!-- Separador -->
+</div>
+<div id="advanced-usage" class="section level1">
+<h1>Advanced usage</h1>
+<p>Most low-level functions used in this workflow are identical to those
+described in <strong>Vignette 1: Single-Group Analysis</strong>. For
+this reason, they are not repeated here.</p>
+<p>This section presents only the objects and functions that are
+specific to the multi-group comparison workflow implemented in
+<strong><code>rif_workflow_z2()</code></strong>.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>z2<span class="sc">$</span>plots<span class="sc">$</span>group1</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>z2<span class="sc">$</span>plots<span class="sc">$</span>group2</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>z2<span class="sc">$</span>files<span class="sc">$</span>group1</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>z2<span class="sc">$</span>files<span class="sc">$</span>group2</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>z2<span class="sc">$</span>files<span class="sc">$</span>plots</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>z2<span class="sc">$</span>files<span class="sc">$</span>excel</span></code></pre></div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
