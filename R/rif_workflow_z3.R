@@ -16,7 +16,7 @@
 #' @param types Optional types to include. If `NULL`, all types in `x` are used.
 #' @param groups Optional groups to include for individual plots. If `NULL`, all
 #' groups in `x` are used.
-#' @param formats Output format or formats. Options are `"png"` and `"pdf"`.
+#' @param plot_formats Output format or formats. Options are `"png"` and `"pdf"`.
 #' @param matrix_width Matrix plot width.
 #' @param matrix_height Matrix plot height.
 #' @param network_width Network plot width.
@@ -26,9 +26,13 @@
 #' @param combined_network_width Combined network panel width.
 #' @param combined_network_height Combined network panel height.
 #' @param units Units for plot width and height.
-#' @param dpi Resolution used for PNG output.
+#' @param plot_dpi Resolution used for PNG output.
 #' @param overwrite Logical. Should existing files be overwritten?
-#' @param save Logical. Save plots to disk?
+#' @param save_plots Logical. Save plots to disk?
+#' @param dpi Deprecated alias for `plot_dpi`. It will be removed in version
+#' 1.0.0.
+#' @param save Deprecated alias for `save_plots`. It will be removed in version
+#' 1.0.0.
 #' @param matrix_args Named list of additional arguments passed to
 #' `plot_matrix()`.
 #' @param network_args Named list of additional arguments passed to `plot_network()`.
@@ -44,7 +48,7 @@ rif_workflow_z3 <- function(
     methods = NULL,
     types = NULL,
     groups = NULL,
-    formats = "png",
+    plot_formats = "png",
     matrix_width = 10,
     matrix_height = 7.5,
     network_width = 10,
@@ -54,12 +58,41 @@ rif_workflow_z3 <- function(
     combined_network_width = 16,
     combined_network_height = 7.6,
     units = "in",
-    dpi = 300,
+    plot_dpi = 600,
     overwrite = TRUE,
-    save = TRUE,
+    save_plots = FALSE,
     matrix_args = list(),
-    network_args = list()
+    network_args = list(),
+    dpi = NULL,
+    save = NULL
 ) {
+    plot_dpi_supplied <- !missing(plot_dpi)
+    save_plots_supplied <- !missing(save_plots)
+
+    if (!is.null(dpi)) {
+        warning(
+            "`dpi` is deprecated and will be removed in RIFanalysis 1.0.0. ",
+            "Use `plot_dpi` instead.",
+            call. = FALSE
+        )
+        if (plot_dpi_supplied && !identical(plot_dpi, dpi)) {
+            stop("`plot_dpi` and deprecated `dpi` must be identical.", call. = FALSE)
+        }
+        plot_dpi <- dpi
+    }
+
+    if (!is.null(save)) {
+        warning(
+            "`save` is deprecated and will be removed in RIFanalysis 1.0.0. ",
+            "Use `save_plots` instead.",
+            call. = FALSE
+        )
+        if (save_plots_supplied && !identical(save_plots, save)) {
+            stop("`save_plots` and deprecated `save` must be identical.", call. = FALSE)
+        }
+        save_plots <- save
+    }
+
     scope <- match.arg(scope)
 
     if (!inherits(x, "rif_results") && !inherits(x, "rif_compare_results")) {
@@ -78,7 +111,7 @@ rif_workflow_z3 <- function(
         methods = methods,
         types = types,
         groups = groups,
-        formats = formats,
+        formats = plot_formats,
         save = FALSE,
         matrix_args = matrix_args,
         network_args = network_args
@@ -86,14 +119,14 @@ rif_workflow_z3 <- function(
 
     files <- character()
 
-    if (save) {
+    if (save_plots) {
         files <- save_rif_workflow_z3_plots(
             x = x,
             plots = visual_export$plots,
             plan = visual_export$plan,
             output_dir = output_dir,
             groups = groups,
-            formats = formats,
+            formats = plot_formats,
             matrix_width = matrix_width,
             matrix_height = matrix_height,
             network_width = network_width,
@@ -103,7 +136,7 @@ rif_workflow_z3 <- function(
             combined_network_width = combined_network_width,
             combined_network_height = combined_network_height,
             units = units,
-            dpi = dpi,
+            dpi = plot_dpi,
             overwrite = overwrite
         )
     }

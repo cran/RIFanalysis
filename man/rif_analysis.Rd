@@ -9,7 +9,7 @@ rif_analysis(
   no_of_sims = 1000,
   threads = 1,
   seed = 123,
-  bootstrap_engine = c("poweRlaw", "manual")
+  bootstrap_engine = c("manual", "poweRlaw")
 )
 }
 \arguments{
@@ -21,8 +21,8 @@ rif_analysis(
 
 \item{seed}{Random seed.}
 
-\item{bootstrap_engine}{Bootstrap engine. Options are \code{"poweRlaw"} and
-\code{"manual"}.}
+\item{bootstrap_engine}{Bootstrap engine. \code{"manual"} is the recommended
+default. \code{"poweRlaw"} is deprecated and will be removed in version 1.0.0.}
 }
 \value{
 An object of class \code{rif_analysis}.

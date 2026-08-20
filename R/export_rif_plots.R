@@ -23,7 +23,7 @@ export_rif_plots <- function(
     width = 8,
     height = 6,
     units = "in",
-    dpi = 300,
+    dpi = 600,
     overwrite = TRUE
 ) {
 

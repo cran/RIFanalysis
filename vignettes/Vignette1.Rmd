@@ -1,13 +1,13 @@
 ---
-title: "RIFanalysis Workflow: Single-Group Analysis" 
+title: "RIFanalysis Workflow: Single-Group Analysis"
 subtitle: "Datasets without a `Type` Variable (Z1 and Z3)"
 author: "RIFanalysis package authors"
 fontsize: 13pt
 header-includes:
   - \usepackage{amssymb}
   - \usepackage{latexsym}
-  - \usepackage{amsmath,amsthm} 
-  - \usepackage{bm} 
+  - \usepackage{amsmath,amsthm}
+  - \usepackage{bm}
 date: '`r format(Sys.time(), "%d/%m/%y")`' # ver https://bookdown.org/yihui/rmarkdown-cookbook/update-date.html
 lang: "en-US"
 output:
@@ -18,8 +18,8 @@ vignette: >
   %\VignetteIndexEntry{RIFanalysis Workflow: Single-Group Analysis}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
-editor_options: 
-  markdown: 
+editor_options:
+  markdown:
     wrap: 72
 ---
 
@@ -120,10 +120,13 @@ library(RIFanalysis)
 
 # Input dataset
 
-The analysis begins by importing the input dataset. At a minimum, the dataset should contain variables identifying the factors (or topics), their short labels, and their observed frequencies.
+The analysis begins by loading the reproducible example dataset included with
+RIFanalysis. At a minimum, a user dataset should contain variables identifying
+the factors (or topics), their short labels, and their observed frequencies.
 
 ```{r}
-data_gr1 <- read.csv("0_data_gr1.csv")
+data("data_no_type", package = "RIFanalysis")
+data_gr1 <- data_no_type$data_gr1
 ```
 
 
@@ -140,7 +143,7 @@ Because this vignette is designed for datasets containing a **single group** and
 
 ```{r}
 # Review required variable names (ALWAYS verify them in the dataset)
-fact_lbl_prefix        <- "grT"                # Choose according to your needs (gr=group, T=topic, C=concept, F=factor,     
+fact_lbl_prefix        <- "grT"                # Choose according to your needs (gr=group, T=topic, C=concept, F=factor,
                                                # I=index, etc.)
 var_factor_name        <- "factor"             # Long/original FACTOR variable
 var_factor_small       <- "factor_small"       # Short FACTOR variable
@@ -157,13 +160,13 @@ gr_value_name  <- "GROUPNAME1"  # Change (Colombia, Greece, Blue Economy, etc.)
 #________________________________________________________________________
 #
 
-# If desired, change axis title  for RIF matrices (Topic, Concept, Factor, etc.) and labels. 
+# If desired, change axis title  for RIF matrices (Topic, Concept, Factor, etc.) and labels.
 # IN rif_workflow_z3, SEE plot_matrix.R FUNCTION:
 
-# Axis title: 
+# Axis title:
 x_title_name  <-  "s: CHANGE_NAME at rank s" # default: Concept
 y_title_name  <-  "r: CHANGE_NAME at rank r" # default: Concept
-# Axis labels:  
+# Axis labels:
 factor_r_label_col_name <- "Factor_label" # default: factor_r_label_col = NULL
 factor_s_label_col_name <- "Factor_label" # default: factor_s_label_col = NULL
 
@@ -202,7 +205,7 @@ output_dir_visual    <- file.path(tempdir(), "Z3_RIF_visual")
 The first step is to prepare the dataset for the RIF workflow. The **`rif_prepare()`** function validates the input data, assigns Zipf ranks, and creates the standardized table required by the remaining functions. The resulting object (**`rif_data1`**) serves as the input for all subsequent workflow functions.
 
 ```{r}
-rif_data1 <- rif_prepare(data= data_gr1, 
+rif_data1 <- rif_prepare(data= data_gr1,
     factor_col = var_factor_name,
     count_col = var_count_name ,
     factor_small_col = var_factor_small,
@@ -238,7 +241,7 @@ z1 <- rif_workflow_z1(
     no_of_sims = 1000,
     threads = 8,
     seed = 123,
-    bootstrap_engine = "poweRlaw",
+    bootstrap_engine = "manual",
     output_dir = output_dir_default,
     excel_file = NULL,
     zipf_excel_file = NULL,
@@ -249,7 +252,7 @@ z1 <- rif_workflow_z1(
     plot_dir = NULL,
     plot_width = 8,
     plot_height = 6,
-    plot_dpi = 300
+    plot_dpi = 600
 )
 ```
 
@@ -284,23 +287,25 @@ z1$files
 <!-- Separador -->
 
 
-# Z3: RIF Visualization 
+# Z3: RIF Visualization
 
 The **`rif_workflow_z3()`** function generates publication-ready visualizations, including RIF matrices, networks, and other graphical summaries derived from the computed RIF results.
 
 ```{r}
 rif_workflow_z3(
   x = z1$rif_results,
-  formats = c("png", "pdf"),
+  plot_formats = c("png", "pdf"),
+  save_plots = TRUE,
+  plot_dpi = 600,
     #plot_types = "matrix",
   output_dir = output_dir_visual,
-  
-  #SEE plot_matrix.R FUNCTION:  
+
+  #SEE plot_matrix.R FUNCTION:
   matrix_args = list(
     #factor_r_label_col = factor_r_label_col_name,
     factor_s_label_col = factor_s_label_col_name,
     x_title = x_title_name,
-    y_title = y_title_name 
+    y_title = y_title_name
     )
 )
 ```
@@ -320,12 +325,12 @@ The following examples illustrate how individual functions can be used independe
 
 ### `plot_zipf`
 
-The **`plot_zipf()`** function creates Zipf distribution plots with optional customization of titles, axis labels, and factor labels. 
+The **`plot_zipf()`** function creates Zipf distribution plots with optional customization of titles, axis labels, and factor labels.
 
 
 ```{r}
 # Default title
-plt_zipf_withTitle_c1 <- plot_zipf(tbl_zipf, 
+plt_zipf_withTitle_c1 <- plot_zipf(tbl_zipf,
                                label_col = var_factor_label_small)
 plt_zipf_withTitle_c1
 ```
@@ -334,11 +339,11 @@ plt_zipf_withTitle_c1
 The plot title and axis labels can be customized as follows.
 
 ```{r}
-#Custom title 
-plt_zipf_withTitle_c2 <- plot_zipf(tbl_zipf, 
+#Custom title
+plt_zipf_withTitle_c2 <- plot_zipf(tbl_zipf,
                                label_col = var_factor_label_small,
-                               title = title_plotzipf_gr1_c2, 
-                               x_title = x_title_plotzipf_c2, 
+                               title = title_plotzipf_gr1_c2,
+                               x_title = x_title_plotzipf_c2,
                                y_title = y_title_plotzipf_c2)
 plt_zipf_withTitle_c2
 ```
@@ -352,8 +357,8 @@ plt_zipf_withTitle_c2
 
 ```{r}
 #No title
-plt_zipf_noTitle <- plot_zipf(tbl_zipf, 
-                               label_col = var_factor_label_small, 
+plt_zipf_noTitle <- plot_zipf(tbl_zipf,
+                               label_col = var_factor_label_small,
                                title = "")
 plt_zipf_noTitle
 ```
@@ -431,7 +436,7 @@ plreg <- rif_fit_powerlaw(
     no_of_sims = 1000,
     threads = 8,
     seed = 123,
-    bootstrap_engine = c("poweRlaw")
+    bootstrap_engine = "manual"
 )
 
 names(plreg$df_KS_boot)
@@ -452,7 +457,7 @@ rif_an <- rif_analysis(data = rif_data1, threads = 8)
 rif_an$tables$ks_boot
 ```
 
-Compare: 
+Compare:
 
 ```{r}
 names(rif_an$tables$ks_boot)
@@ -464,7 +469,7 @@ names(plreg$df_KS_boot)
 <!-- Separador -->
 
 
-### `z1$zipf` 
+### `z1$zipf`
 
 The **`zipf`** component returned by the workflow is equivalent to the object generated by **`rif_zipf()`**.
 
@@ -474,7 +479,7 @@ z1_zipf <- z1$zipf
 z1_zipf
 ```
 
-Compare: 
+Compare:
 
 ```{r}
 class(z1_zipf)
@@ -542,5 +547,3 @@ rif_result_excel <- import_rif_excel("Workflow_results/Z1_RIF_basic/NOM_RIF_3she
 rif_result_excel
 class(rif_result_excel)
 ```
-
-

@@ -14,7 +14,8 @@
 #' @param no_of_sims Number of bootstrap simulations.
 #' @param threads Number of threads for `poweRlaw` bootstrap.
 #' @param seed Random seed.
-#' @param bootstrap_engine Bootstrap engine. Options are `"poweRlaw"` and `"manual"`.
+#' @param bootstrap_engine Bootstrap engine. `"manual"` is the recommended
+#' default. `"poweRlaw"` is deprecated and will be removed in version 1.0.0.
 #' @param output_dir Output directory. Required when saving files.
 #' @param title_prefix Plot title.
 #' @param x_title X-axis title.
@@ -41,7 +42,7 @@ rif_workflow_z2 <- function(
     no_of_sims = 1000,
     threads = 1,
     seed = 123,
-    bootstrap_engine = c("poweRlaw", "manual"),
+    bootstrap_engine = c("manual", "poweRlaw"),
     output_dir = NULL,
     title_prefix = "Observed and theoretical Zipf distributions for ",
     x_title = "Rank",
@@ -54,7 +55,7 @@ rif_workflow_z2 <- function(
     plot_dir = NULL,
     plot_width = 8,
     plot_height = 6,
-    plot_dpi = 300
+    plot_dpi = 600
 ) {
     bootstrap_engine <- match.arg(bootstrap_engine)
 

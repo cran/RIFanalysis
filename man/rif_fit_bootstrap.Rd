@@ -10,7 +10,7 @@ rif_fit_bootstrap(
   no_of_sims = 1000,
   threads = 1,
   seed = 123,
-  engine = c("poweRlaw", "manual")
+  engine = c("manual", "poweRlaw")
 )
 }
 \arguments{
@@ -24,7 +24,9 @@ rif_fit_bootstrap(
 
 \item{seed}{Random seed.}
 
-\item{engine}{Bootstrap engine. Options are \code{"manual"} and \code{"poweRlaw"}.}
+\item{engine}{Bootstrap engine. \code{"manual"} is the recommended default.
+\code{"poweRlaw"} is deprecated and will be removed in version 1.0.0 because
+\code{poweRlaw::bootstrap_p()} can fail in clean package sessions.}
 }
 \value{
 A list with bootstrap table and raw bootstrap results.

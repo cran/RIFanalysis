@@ -9,7 +9,8 @@
 #' @param no_of_sims Number of bootstrap simulations.
 #' @param threads Number of threads for `poweRlaw` bootstrap.
 #' @param seed Random seed.
-#' @param bootstrap_engine Bootstrap engine. Options are `"poweRlaw"` and `"manual"`.
+#' @param bootstrap_engine Bootstrap engine. `"manual"` is the recommended
+#' default. `"poweRlaw"` is deprecated and will be removed in version 1.0.0.
 #' @param output_dir Output directory. Required when saving files unless all
 #' relevant file or directory paths are supplied explicitly.
 #' @param title_prefix Plot title.
@@ -17,6 +18,8 @@
 #' @param y_title Y-axis title.
 #' @param excel_file Output Excel filename.
 #' @param zipf_excel_file Output Excel filename for the Zipf table.
+#' @param analysis_excel_file Output Excel filename for the complete power-law
+#' analysis, including the individual bootstrap simulations.
 #' @param save_excel Logical. Save RIF results to Excel?
 #' @param save_plots Logical. Save Zipf plots to disk?
 #' @param plot_formats Plot export format or formats. Options are `"png"` and `"pdf"`.
@@ -36,7 +39,7 @@ rif_workflow_z1 <- function(
     no_of_sims = 1000,
     threads = 1,
     seed = 123,
-    bootstrap_engine = c("poweRlaw", "manual"),
+    bootstrap_engine = c("manual", "poweRlaw"),
     output_dir = NULL,
     title_prefix = "Observed and theoretical Zipf distributions for ",
     x_title = "Rank",
@@ -50,7 +53,8 @@ rif_workflow_z1 <- function(
     plot_dir = NULL,
     plot_width = 8,
     plot_height = 6,
-    plot_dpi = 300
+    plot_dpi = 600,
+    analysis_excel_file = NULL
 ) {
     bootstrap_engine <- match.arg(bootstrap_engine)
 
@@ -79,10 +83,12 @@ rif_workflow_z1 <- function(
     group_tag <- toupper(substr(group_label, 1, 3))
 
     if (save_excel && is.null(output_dir) &&
-            (is.null(excel_file) || is.null(zipf_excel_file))) {
+            (is.null(excel_file) || is.null(zipf_excel_file) ||
+                is.null(analysis_excel_file))) {
         stop(
             "`output_dir` must be supplied when `save_excel = TRUE` unless ",
-            "both `excel_file` and `zipf_excel_file` are supplied.",
+            "`excel_file`, `zipf_excel_file`, and `analysis_excel_file` are ",
+            "supplied.",
             call. = FALSE
         )
     }
@@ -106,6 +112,13 @@ rif_workflow_z1 <- function(
         zipf_excel_file <- file.path(
             output_dir,
             paste0(group_tag, "_RIF_zipf.xlsx")
+        )
+    }
+
+    if (save_excel && is.null(analysis_excel_file)) {
+        analysis_excel_file <- file.path(
+            output_dir,
+            paste0(group_tag, "_RIF_analysis_complete.xlsx")
         )
     }
 
@@ -170,6 +183,12 @@ rif_workflow_z1 <- function(
         files$zipf_excel <- export_rif_excel(
             x = zipf_tbl,
             file = zipf_excel_file,
+            overwrite = TRUE
+        )
+
+        files$analysis_excel <- export_rif_excel(
+            x = analysis,
+            file = analysis_excel_file,
             overwrite = TRUE
         )
     }

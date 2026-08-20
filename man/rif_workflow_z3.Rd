@@ -12,7 +12,7 @@ rif_workflow_z3(
   methods = NULL,
   types = NULL,
   groups = NULL,
-  formats = "png",
+  plot_formats = "png",
   matrix_width = 10,
   matrix_height = 7.5,
   network_width = 10,
@@ -22,11 +22,13 @@ rif_workflow_z3(
   combined_network_width = 16,
   combined_network_height = 7.6,
   units = "in",
-  dpi = 300,
+  plot_dpi = 600,
   overwrite = TRUE,
-  save = TRUE,
+  save_plots = FALSE,
   matrix_args = list(),
-  network_args = list()
+  network_args = list(),
+  dpi = NULL,
+  save = NULL
 )
 }
 \arguments{
@@ -48,7 +50,7 @@ are used.}
 \item{groups}{Optional groups to include for individual plots. If \code{NULL}, all
 groups in \code{x} are used.}
 
-\item{formats}{Output format or formats. Options are \code{"png"} and \code{"pdf"}.}
+\item{plot_formats}{Output format or formats. Options are \code{"png"} and \code{"pdf"}.}
 
 \item{matrix_width}{Matrix plot width.}
 
@@ -68,16 +70,22 @@ groups in \code{x} are used.}
 
 \item{units}{Units for plot width and height.}
 
-\item{dpi}{Resolution used for PNG output.}
+\item{plot_dpi}{Resolution used for PNG output.}
 
 \item{overwrite}{Logical. Should existing files be overwritten?}
 
-\item{save}{Logical. Save plots to disk?}
+\item{save_plots}{Logical. Save plots to disk?}
 
 \item{matrix_args}{Named list of additional arguments passed to
 \code{plot_matrix()}.}
 
 \item{network_args}{Named list of additional arguments passed to \code{plot_network()}.}
+
+\item{dpi}{Deprecated alias for \code{plot_dpi}. It will be removed in version
+1.0.0.}
+
+\item{save}{Deprecated alias for \code{save_plots}. It will be removed in version
+1.0.0.}
 }
 \value{
 A list of class \code{rif_workflow_z3}.

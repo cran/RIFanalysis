@@ -78,7 +78,7 @@ export_rif_visuals <- function(
     combined_network_width = 16,
     combined_network_height = 7.6,
     units = "in",
-    dpi = 300,
+    dpi = 600,
     overwrite = TRUE,
     save = TRUE,
     matrix_args = list(),

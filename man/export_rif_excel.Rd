@@ -7,8 +7,8 @@
 export_rif_excel(x, file, overwrite = TRUE)
 }
 \arguments{
-\item{x}{An object of class \code{rif_results}, \code{rif_compare_results}, or
-\code{rif_zipf_tbl}.}
+\item{x}{An object of class \code{rif_analysis}, \code{rif_results},
+\code{rif_compare_results}, or \code{rif_zipf_tbl}.}
 
 \item{file}{Output Excel file path.}
 
@@ -18,7 +18,7 @@ export_rif_excel(x, file, overwrite = TRUE)
 The output file path, invisibly.
 }
 \description{
-Exports RIF results, comparative RIF results, or Zipf tables to an Excel
-workbook. Zipf tables are exported with one consolidated \code{ZIPF_ALL} sheet
-and one additional sheet per type.
+Exports RIF analyses, RIF results, comparative RIF results, or Zipf tables
+to an Excel workbook. Zipf tables are exported with one consolidated
+\code{ZIPF_ALL} sheet and one additional sheet per type.
 }

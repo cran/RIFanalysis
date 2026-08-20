@@ -11,7 +11,7 @@ rif_workflow_z2(
   no_of_sims = 1000,
   threads = 1,
   seed = 123,
-  bootstrap_engine = c("poweRlaw", "manual"),
+  bootstrap_engine = c("manual", "poweRlaw"),
   output_dir = NULL,
   title_prefix = "Observed and theoretical Zipf distributions for ",
   x_title = "Rank",
@@ -24,7 +24,7 @@ rif_workflow_z2(
   plot_dir = NULL,
   plot_width = 8,
   plot_height = 6,
-  plot_dpi = 300
+  plot_dpi = 600
 )
 }
 \arguments{
@@ -41,7 +41,8 @@ have the same class family as \code{rif_data1}.}
 
 \item{seed}{Random seed.}
 
-\item{bootstrap_engine}{Bootstrap engine. Options are \code{"poweRlaw"} and \code{"manual"}.}
+\item{bootstrap_engine}{Bootstrap engine. \code{"manual"} is the recommended
+default. \code{"poweRlaw"} is deprecated and will be removed in version 1.0.0.}
 
 \item{output_dir}{Output directory. Required when saving files.}
 

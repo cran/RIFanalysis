@@ -6,8 +6,8 @@ fontsize: 13pt
 header-includes:
   - \usepackage{amssymb}
   - \usepackage{latexsym}
-  - \usepackage{amsmath,amsthm} 
-  - \usepackage{bm} 
+  - \usepackage{amsmath,amsthm}
+  - \usepackage{bm}
 date: '`r format(Sys.time(), "%d/%m/%y")`' # ver https://bookdown.org/yihui/rmarkdown-cookbook/update-date.html
 lang: "en-US"
 output:
@@ -18,8 +18,8 @@ vignette: >
   %\VignetteIndexEntry{RIFanalysis Workflow: Multi-Group Comparison by Type}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
-editor_options: 
-  markdown: 
+editor_options:
+  markdown:
     wrap: 72
 ---
 
@@ -68,7 +68,7 @@ The complete analysis is organized into three main stages. First, each input dat
                │ Type A │               │ Type A │
                │ Type B │               │ Type B │
                │ Type C │               │ Type C │
-               └────┬───┘               └────┬───┘                    
+               └────┬───┘               └────┬───┘
                     │                        │
                     ▼                        ▼
               rif_prepare()            rif_prepare()
@@ -120,11 +120,14 @@ library(RIFanalysis)
 
 # Input datasets
 
+The example uses the multi-type datasets included with RIFanalysis so the
+complete workflow can be reproduced without external files.
+
 
 ```{r}
-# library(readr)
-data_gr1 <- read.csv("0_data_gr1.csv")
-data_gr2 <- read.csv("0_data_gr2.csv")
+data("data_by_type", package = "RIFanalysis")
+data_gr1 <- data_by_type$data_gr1
+data_gr2 <- data_by_type$data_gr2
 ```
 
 
@@ -133,7 +136,7 @@ data_gr2 <- read.csv("0_data_gr2.csv")
 <!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
 <!-- Separador -->
 
-# User-defined objects 
+# User-defined objects
 
 Because the datasets used in this vignette do not contain a **`Group`** variable, the objects **`gr_value_name1`** and **`gr_value_name2`** define group labels that are assigned during data preparation through the **`group_value`** argument of **`rif_prepare()`**.
 
@@ -142,20 +145,20 @@ In contrast, the datasets already contain a **`Type`** variable. Therefore, **`v
 
 ```{r}
 # Review required variable names (ALWAYS verify them in the dataset)
-fact_lbl_prefix1        <- "gr1T"                # Choose according to your needs (gr=group, T=topic, C=concept, F=factor, I=index, etc.) 
+fact_lbl_prefix1        <- "gr1T"                # Choose according to your needs (gr=group, T=topic, C=concept, F=factor, I=index, etc.)
 var_factor_name1        <- "factor1"              # Long/original FACTOR variable
 var_factor_small1       <- "factor_small1"        # Short FACTOR variable
 var_factor_label_small1 <- "factor_label_small1"  # FACTOR_label_small variable
 var_count_name1         <- "count1"               # COUNT variable
 
-fact_lbl_prefix2        <- "gr2T"                # Choose according to your needs (gr=group, T=topic, C=concept, F=factor, I=index, etc.) 
+fact_lbl_prefix2        <- "gr2T"                # Choose according to your needs (gr=group, T=topic, C=concept, F=factor, I=index, etc.)
 var_factor_name2        <- "factor2"              # Long/original FACTOR variable
 var_factor_small2       <- "factor_small2"        # Short FACTOR variable
 var_factor_label_small2 <- "factor_label_small2"  # FACTOR_label_small variable
 var_count_name2         <- "count2"               # COUNT variable
 
 # Identify the Type column available in each input dataset
-var_type_name1  <- "type1"  # Change 
+var_type_name1  <- "type1"  # Change
 var_type_name2  <- "type2"  # Change
 
 # Assign labels identifying the groups to be compared because the datasets do not contain a Group variable
@@ -166,13 +169,13 @@ gr_value_name2  <- "gr2_NAME"  # Change (Colombia, Greece, Blue Economy, etc.)
 #________________________________________________________________________
 #
 
-# If desired, change axis title  for RIF matrices (Topic, Concept, Factor, etc.) and labels. 
+# If desired, change axis title  for RIF matrices (Topic, Concept, Factor, etc.) and labels.
 # IN rif_workflow_z3, SEE plot_matrix.R FUNCTION:
 
-# Axis title: 
+# Axis title:
 x_title_name  <-  "s: CHANGE_NAME at rank s" # default: Concept
 y_title_name  <-  "r: CHANGE_NAME at rank r" # default: Concept
-# Axis labels:  
+# Axis labels:
 factor_r_label_col_name <- "Factor_label" # default: factor_r_label_col = NULL
 factor_s_label_col_name <- "Factor_label" # default: factor_s_label_col = NULL
 
@@ -214,7 +217,7 @@ The resulting objects, **`rif_data1`** and **`rif_data2`**, represent the prepar
 
 
 ```{r}
-rif_data1 <- rif_prepare(data= data_gr1, 
+rif_data1 <- rif_prepare(data= data_gr1,
     factor_col = var_factor_name1,
     count_col = var_count_name1,
     factor_small_col = var_factor_small1,
@@ -234,7 +237,7 @@ names(rif_data1)
 
 
 ```{r}
-rif_data2 <- rif_prepare(data= data_gr2, 
+rif_data2 <- rif_prepare(data= data_gr2,
     factor_col = var_factor_name2,
     count_col = var_count_name2,
     factor_small_col = var_factor_small2,
@@ -268,7 +271,7 @@ z2 <- rif_workflow_z2(
     no_of_sims = 1000,
     threads = 8,
     seed = 123,
-    bootstrap_engine = "poweRlaw",
+    bootstrap_engine = "manual",
     output_dir = output_dir_comparison,
     plot_formats = c("png", "pdf")
     )
@@ -289,7 +292,7 @@ The workflow returns a single object containing both the individual analyses for
 | `files` | Paths to exported Excel files and graphical outputs. |
 
  The objects returned by **`rif_workflow_z2()`** have the same overall structure as those described in **Vignette 2: Multi-Group Comparison**. When a **`Type`** variable is present, the corresponding tables, analyses, plots, and exported files are internally organized by type.
- 
+
  The following commands illustrate how to access the principal components.
 
 
@@ -342,18 +345,20 @@ The **`rif_workflow_z3()`** function generates publication-ready comparative vis
 ```{r}
 rif_workflow_z3(
   x = z2$rif_comparison,
-  scope = "combined", 
+  scope = "combined",
   plot_types = c("matrix", "network"),
-  formats = c("png", "pdf"),
+  plot_formats = c("png", "pdf"),
+  save_plots = TRUE,
+  plot_dpi = 600,
   #plot_types = "matrix",
   output_dir = output_dir_visual,
-  
+
   #SEE plot_matrix.R FUNCTION:
   matrix_args = list(
     #factor_r_label_col = factor_r_label_col_name,
     factor_s_label_col = factor_s_label_col_name,
     x_title = x_title_name,
-    y_title = y_title_name 
+    y_title = y_title_name
     )
 )
 ```
@@ -389,5 +394,3 @@ z2$files$excel
 
 
 ```
-
-

@@ -9,8 +9,9 @@ knitr::opts_chunk$set(dpi = 1200)
 # library(RIFanalysis)
 
 ## -----------------------------------------------------------------------------
-# data_gr1 <- read.csv("0_data_gr1.csv")
-# data_gr2 <- read.csv("0_data_gr2.csv")
+# data("data_no_type", package = "RIFanalysis")
+# data_gr1 <- data_no_type$data_gr1
+# data_gr2 <- data_no_type$data_gr2
 
 ## -----------------------------------------------------------------------------
 # # Review required variable names (ALWAYS verify them in the dataset)
@@ -109,7 +110,7 @@ knitr::opts_chunk$set(dpi = 1200)
 #     no_of_sims = 1000,
 #     threads = 8,
 #     seed = 123,
-#     bootstrap_engine = "poweRlaw",
+#     bootstrap_engine = "manual",
 #     output_dir = output_dir_comparison,
 #     plot_formats = c("png", "pdf")
 #     )
@@ -139,7 +140,9 @@ knitr::opts_chunk$set(dpi = 1200)
 #   x = z2$rif_comparison,
 #   scope = "combined",
 #   plot_types = c("matrix", "network"),
-#   formats = c("png", "pdf"),
+#   plot_formats = c("png", "pdf"),
+#   save_plots = TRUE,
+#   plot_dpi = 600,
 #   #plot_types = "matrix",
 #   output_dir = output_dir_visual,
 # 

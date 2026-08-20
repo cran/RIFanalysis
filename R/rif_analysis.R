@@ -7,8 +7,8 @@
 #' @param no_of_sims Number of bootstrap simulations.
 #' @param threads Number of threads for the bootstrap routine.
 #' @param seed Random seed.
-#' @param bootstrap_engine Bootstrap engine. Options are `"poweRlaw"` and
-#' `"manual"`.
+#' @param bootstrap_engine Bootstrap engine. `"manual"` is the recommended
+#' default. `"poweRlaw"` is deprecated and will be removed in version 1.0.0.
 #'
 #' @return An object of class `rif_analysis`.
 #'
@@ -18,7 +18,7 @@ rif_analysis <- function(
     no_of_sims = 1000,
     threads = 1,
     seed = 123,
-    bootstrap_engine = c("poweRlaw", "manual")
+    bootstrap_engine = c("manual", "poweRlaw")
 ) {
     bootstrap_engine <- match.arg(bootstrap_engine)
 

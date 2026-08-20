@@ -9,7 +9,8 @@ knitr::opts_chunk$set(dpi = 1200)
 # library(RIFanalysis)
 
 ## -----------------------------------------------------------------------------
-# data_gr1 <- read.csv("0_data_gr1.csv")
+# data("data_no_type", package = "RIFanalysis")
+# data_gr1 <- data_no_type$data_gr1
 
 ## -----------------------------------------------------------------------------
 # # Review required variable names (ALWAYS verify them in the dataset)
@@ -86,7 +87,7 @@ knitr::opts_chunk$set(dpi = 1200)
 #     no_of_sims = 1000,
 #     threads = 8,
 #     seed = 123,
-#     bootstrap_engine = "poweRlaw",
+#     bootstrap_engine = "manual",
 #     output_dir = output_dir_default,
 #     excel_file = NULL,
 #     zipf_excel_file = NULL,
@@ -97,7 +98,7 @@ knitr::opts_chunk$set(dpi = 1200)
 #     plot_dir = NULL,
 #     plot_width = 8,
 #     plot_height = 6,
-#     plot_dpi = 300
+#     plot_dpi = 600
 # )
 
 ## ----eval=FALSE---------------------------------------------------------------
@@ -111,7 +112,9 @@ knitr::opts_chunk$set(dpi = 1200)
 ## -----------------------------------------------------------------------------
 # rif_workflow_z3(
 #   x = z1$rif_results,
-#   formats = c("png", "pdf"),
+#   plot_formats = c("png", "pdf"),
+#   save_plots = TRUE,
+#   plot_dpi = 600,
 #     #plot_types = "matrix",
 #   output_dir = output_dir_visual,
 # 
@@ -186,7 +189,7 @@ knitr::opts_chunk$set(dpi = 1200)
 #     no_of_sims = 1000,
 #     threads = 8,
 #     seed = 123,
-#     bootstrap_engine = c("poweRlaw")
+#     bootstrap_engine = "manual"
 # )
 # 
 # names(plreg$df_KS_boot)

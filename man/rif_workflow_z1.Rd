@@ -10,7 +10,7 @@ rif_workflow_z1(
   no_of_sims = 1000,
   threads = 1,
   seed = 123,
-  bootstrap_engine = c("poweRlaw", "manual"),
+  bootstrap_engine = c("manual", "poweRlaw"),
   output_dir = NULL,
   title_prefix = "Observed and theoretical Zipf distributions for ",
   x_title = "Rank",
@@ -24,7 +24,8 @@ rif_workflow_z1(
   plot_dir = NULL,
   plot_width = 8,
   plot_height = 6,
-  plot_dpi = 300
+  plot_dpi = 600,
+  analysis_excel_file = NULL
 )
 }
 \arguments{
@@ -39,7 +40,8 @@ rif_workflow_z1(
 
 \item{seed}{Random seed.}
 
-\item{bootstrap_engine}{Bootstrap engine. Options are \code{"poweRlaw"} and \code{"manual"}.}
+\item{bootstrap_engine}{Bootstrap engine. \code{"manual"} is the recommended
+default. \code{"poweRlaw"} is deprecated and will be removed in version 1.0.0.}
 
 \item{output_dir}{Output directory. Required when saving files unless all
 relevant file or directory paths are supplied explicitly.}
@@ -70,6 +72,9 @@ relevant file or directory paths are supplied explicitly.}
 \item{plot_height}{Plot height used when saving plots.}
 
 \item{plot_dpi}{Resolution used when saving PNG plots.}
+
+\item{analysis_excel_file}{Output Excel filename for the complete power-law
+analysis, including the individual bootstrap simulations.}
 }
 \value{
 A list of class \code{rif_workflow_z1}.

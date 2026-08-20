@@ -12,7 +12,6 @@
 
 <meta name="author" content="RIFanalysis package authors" />
 
-<meta name="date" content="2026-03-08" />
 
 <title>RIFanalysis Workflow: Single-Group Analysis</title>
 
@@ -344,7 +343,7 @@ Analysis</h1>
 <h3 class="subtitle">Datasets without a <code>Type</code> Variable (Z1
 and Z3)</h3>
 <h4 class="author">RIFanalysis package authors</h4>
-<h4 class="date">03/08/26</h4>
+<h4 class="date">17/08/26</h4>
 
 
 <div id="TOC">
@@ -461,10 +460,12 @@ publication-ready visualizations from the computed RIF results.</p>
 </div>
 <div id="input-dataset" class="section level1">
 <h1>Input dataset</h1>
-<p>The analysis begins by importing the input dataset. At a minimum, the
-dataset should contain variables identifying the factors (or topics),
-their short labels, and their observed frequencies.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>data_gr1 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;0_data_gr1.csv&quot;</span>)</span></code></pre></div>
+<p>The analysis begins by loading the reproducible example dataset
+included with RIFanalysis. At a minimum, a user dataset should contain
+variables identifying the factors (or topics), their short labels, and
+their observed frequencies.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;data_no_type&quot;</span>, <span class="at">package =</span> <span class="st">&quot;RIFanalysis&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>data_gr1 <span class="ot">&lt;-</span> data_no_type<span class="sc">$</span>data_gr1</span></code></pre></div>
 <!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
 <!-- Separador -->
 </div>
@@ -485,7 +486,7 @@ preparation step through the <strong><code>group_value</code></strong>
 and <strong><code>type_value</code></strong> arguments of
 <strong><code>rif_prepare()</code></strong>.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Review required variable names (ALWAYS verify them in the dataset)</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>fact_lbl_prefix        <span class="ot">&lt;-</span> <span class="st">&quot;grT&quot;</span>                <span class="co"># Choose according to your needs (gr=group, T=topic, C=concept, F=factor,     </span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>fact_lbl_prefix        <span class="ot">&lt;-</span> <span class="st">&quot;grT&quot;</span>                <span class="co"># Choose according to your needs (gr=group, T=topic, C=concept, F=factor,</span></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>                                               <span class="co"># I=index, etc.)</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>var_factor_name        <span class="ot">&lt;-</span> <span class="st">&quot;factor&quot;</span>             <span class="co"># Long/original FACTOR variable</span></span>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>var_factor_small       <span class="ot">&lt;-</span> <span class="st">&quot;factor_small&quot;</span>       <span class="co"># Short FACTOR variable</span></span>
@@ -502,13 +503,13 @@ and <strong><code>type_value</code></strong> arguments of
 <span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#________________________________________________________________________</span></span>
 <span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#</span></span>
 <span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a></span>
-<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co"># If desired, change axis title  for RIF matrices (Topic, Concept, Factor, etc.) and labels. </span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co"># If desired, change axis title  for RIF matrices (Topic, Concept, Factor, etc.) and labels.</span></span>
 <span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co"># IN rif_workflow_z3, SEE plot_matrix.R FUNCTION:</span></span>
 <span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co"># Axis title: </span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co"># Axis title:</span></span>
 <span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a>x_title_name  <span class="ot">&lt;-</span>  <span class="st">&quot;s: CHANGE_NAME at rank s&quot;</span> <span class="co"># default: Concept</span></span>
 <span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a>y_title_name  <span class="ot">&lt;-</span>  <span class="st">&quot;r: CHANGE_NAME at rank r&quot;</span> <span class="co"># default: Concept</span></span>
-<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="co"># Axis labels:  </span></span>
+<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="co"># Axis labels:</span></span>
 <span id="cb4-26"><a href="#cb4-26" tabindex="-1"></a>factor_r_label_col_name <span class="ot">&lt;-</span> <span class="st">&quot;Factor_label&quot;</span> <span class="co"># default: factor_r_label_col = NULL</span></span>
 <span id="cb4-27"><a href="#cb4-27" tabindex="-1"></a>factor_s_label_col_name <span class="ot">&lt;-</span> <span class="st">&quot;Factor_label&quot;</span> <span class="co"># default: factor_s_label_col = NULL</span></span>
 <span id="cb4-28"><a href="#cb4-28" tabindex="-1"></a></span>
@@ -545,7 +546,7 @@ data, assigns Zipf ranks, and creates the standardized table required by
 the remaining functions. The resulting object
 (<strong><code>rif_data1</code></strong>) serves as the input for all
 subsequent workflow functions.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>rif_data1 <span class="ot">&lt;-</span> <span class="fu">rif_prepare</span>(<span class="at">data=</span> data_gr1, </span>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>rif_data1 <span class="ot">&lt;-</span> <span class="fu">rif_prepare</span>(<span class="at">data=</span> data_gr1,</span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>    <span class="at">factor_col =</span> var_factor_name,</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>    <span class="at">count_col =</span> var_count_name ,</span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>    <span class="at">factor_small_col =</span> var_factor_small,</span>
@@ -574,7 +575,7 @@ files.</p>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>    <span class="at">no_of_sims =</span> <span class="dv">1000</span>,</span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>    <span class="at">threads =</span> <span class="dv">8</span>,</span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    <span class="at">seed =</span> <span class="dv">123</span>,</span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="at">bootstrap_engine =</span> <span class="st">&quot;poweRlaw&quot;</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="at">bootstrap_engine =</span> <span class="st">&quot;manual&quot;</span>,</span>
 <span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>    <span class="at">output_dir =</span> output_dir_default,</span>
 <span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>    <span class="at">excel_file =</span> <span class="cn">NULL</span>,</span>
 <span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>    <span class="at">zipf_excel_file =</span> <span class="cn">NULL</span>,</span>
@@ -585,7 +586,7 @@ files.</p>
 <span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a>    <span class="at">plot_dir =</span> <span class="cn">NULL</span>,</span>
 <span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>    <span class="at">plot_width =</span> <span class="dv">8</span>,</span>
 <span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>    <span class="at">plot_height =</span> <span class="dv">6</span>,</span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>    <span class="at">plot_dpi =</span> <span class="dv">300</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>    <span class="at">plot_dpi =</span> <span class="dv">600</span></span>
 <span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a>)</span></code></pre></div>
 <!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
 <!-- Separador -->
@@ -653,18 +654,20 @@ networks, and other graphical summaries derived from the computed RIF
 results.</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">rif_workflow_z3</span>(</span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="at">x =</span> z1<span class="sc">$</span>rif_results,</span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">formats =</span> <span class="fu">c</span>(<span class="st">&quot;png&quot;</span>, <span class="st">&quot;pdf&quot;</span>),</span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>    <span class="co">#plot_types = &quot;matrix&quot;,</span></span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="at">output_dir =</span> output_dir_visual,</span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  </span>
-<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="co">#SEE plot_matrix.R FUNCTION:  </span></span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>  <span class="at">matrix_args =</span> <span class="fu">list</span>(</span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>    <span class="co">#factor_r_label_col = factor_r_label_col_name,</span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>    <span class="at">factor_s_label_col =</span> factor_s_label_col_name,</span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>    <span class="at">x_title =</span> x_title_name,</span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>    <span class="at">y_title =</span> y_title_name </span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>    )</span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>)</span></code></pre></div>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">plot_formats =</span> <span class="fu">c</span>(<span class="st">&quot;png&quot;</span>, <span class="st">&quot;pdf&quot;</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="at">save_plots =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="at">plot_dpi =</span> <span class="dv">600</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>    <span class="co">#plot_types = &quot;matrix&quot;,</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="at">output_dir =</span> output_dir_visual,</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>  <span class="co">#SEE plot_matrix.R FUNCTION:</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>  <span class="at">matrix_args =</span> <span class="fu">list</span>(</span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>    <span class="co">#factor_r_label_col = factor_r_label_col_name,</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>    <span class="at">factor_s_label_col =</span> factor_s_label_col_name,</span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>    <span class="at">x_title =</span> x_title_name,</span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>    <span class="at">y_title =</span> y_title_name</span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>    )</span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>)</span></code></pre></div>
 <!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
 <!-- Separador -->
 </div>
@@ -681,23 +684,23 @@ files, or inspect intermediate objects.</p>
 distribution plots with optional customization of titles, axis labels,
 and factor labels.</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># Default title</span></span>
-<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>plt_zipf_withTitle_c1 <span class="ot">&lt;-</span> <span class="fu">plot_zipf</span>(tbl_zipf, </span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>plt_zipf_withTitle_c1 <span class="ot">&lt;-</span> <span class="fu">plot_zipf</span>(tbl_zipf,</span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>                               <span class="at">label_col =</span> var_factor_label_small)</span>
 <span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>plt_zipf_withTitle_c1</span></code></pre></div>
 <p>The plot title and axis labels can be customized as follows.</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co">#Custom title </span></span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>plt_zipf_withTitle_c2 <span class="ot">&lt;-</span> <span class="fu">plot_zipf</span>(tbl_zipf, </span>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co">#Custom title</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>plt_zipf_withTitle_c2 <span class="ot">&lt;-</span> <span class="fu">plot_zipf</span>(tbl_zipf,</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>                               <span class="at">label_col =</span> var_factor_label_small,</span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>                               <span class="at">title =</span> title_plotzipf_gr1_c2, </span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>                               <span class="at">x_title =</span> x_title_plotzipf_c2, </span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>                               <span class="at">title =</span> title_plotzipf_gr1_c2,</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>                               <span class="at">x_title =</span> x_title_plotzipf_c2,</span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>                               <span class="at">y_title =</span> y_title_plotzipf_c2)</span>
 <span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>plt_zipf_withTitle_c2</span></code></pre></div>
 <!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
 <!-- Separador -->
 <p>To suppress the plot title, simply provide an empty string.</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="co">#No title</span></span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>plt_zipf_noTitle <span class="ot">&lt;-</span> <span class="fu">plot_zipf</span>(tbl_zipf, </span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>                               <span class="at">label_col =</span> var_factor_label_small, </span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>plt_zipf_noTitle <span class="ot">&lt;-</span> <span class="fu">plot_zipf</span>(tbl_zipf,</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>                               <span class="at">label_col =</span> var_factor_label_small,</span>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>                               <span class="at">title =</span> <span class="st">&quot;&quot;</span>)</span>
 <span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>plt_zipf_noTitle</span></code></pre></div>
 <!-- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
@@ -756,7 +759,7 @@ results.</p>
 <span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>    <span class="at">no_of_sims =</span> <span class="dv">1000</span>,</span>
 <span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>    <span class="at">threads =</span> <span class="dv">8</span>,</span>
 <span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a>    <span class="at">seed =</span> <span class="dv">123</span>,</span>
-<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a>    <span class="at">bootstrap_engine =</span> <span class="fu">c</span>(<span class="st">&quot;poweRlaw&quot;</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a>    <span class="at">bootstrap_engine =</span> <span class="st">&quot;manual&quot;</span></span>
 <span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a>)</span>
 <span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a></span>
 <span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a><span class="fu">names</span>(plreg<span class="sc">$</span>df_KS_boot)</span></code></pre></div>
