@@ -1,7 +1,7 @@
-15f26041e4006d38563e1a37cdb58a25 *DESCRIPTION
+e0d6897dc9472a980097764b2b101281 *DESCRIPTION
 c2cea689ebf439716e29af1a81bcfe66 *LICENSE
 89af67cb7f1fab8cf34ad4057aecd824 *NAMESPACE
-ca607045393afeeecb02cc0f0c6f54f4 *NEWS.md
+c82877ce7bc3279ba7e5705c4c5a3326 *NEWS.md
 1cb2b3518c4e59d595ce91b84a14d172 *R/RIFanalysis-package.R
 2071270f8f9da4994703e664237320bb *R/data.R
 07ce20154ae03f12478b1670c592f64d *R/export_rif_excel.R
@@ -22,7 +22,7 @@ f06151b7885f2771567c53066d40ab98 *R/print_rif_tbl.R
 f9b3a7ba60435b11b424eaecc03df4eb *R/print_rif_zipf_tbl.R
 70218ce28b10cbc679f232d674a53147 *R/rif_analysis.R
 e0c330b619596de2e91fd85dbc2edc7a *R/rif_compare_results.R
-c7a53909cf528013beca231a71bfd1d2 *R/rif_compute.R
+7f7e2761fe5bfb60a8d904cd2a3c875e *R/rif_compute.R
 2da935aaf4b95fef5d23c50c8844718d *R/rif_compute_results.R
 2d95cb125aea573c539d9a0709f82923 *R/rif_fit_bootstrap.R
 3e959cf34f770f822fa90bbd3132df7c *R/rif_fit_mle_ks.R
@@ -49,13 +49,13 @@ c5260b1bae00ec1fb8d54bd1b69b28ba *build/partial.rdb
 602964c79764a0339da1b731462c86b1 *data/data_no_type.rda
 7815cfb90f37f580913761e2d1114846 *inst/doc/Vignette1.R
 ccf95bee4b57054165c4eb82144ea147 *inst/doc/Vignette1.Rmd
-369d8fefbb40b96e8cc1071aa45246e7 *inst/doc/Vignette1.html
+d31d68972ea2ae71840bcc08c2c4bfa3 *inst/doc/Vignette1.html
 fd95cac530ceb7c46d836690740bc930 *inst/doc/Vignette2.R
 8990ccb33e3dd6b30ddd1a89aec0ca52 *inst/doc/Vignette2.Rmd
-ac00fd858924381e7adcd1b9fffc036b *inst/doc/Vignette2.html
+56b1293a72f72c1fa4a026d39fe9cffc *inst/doc/Vignette2.html
 68ddc8385ef086a77091e7d4b78c81a4 *inst/doc/Vignette3.R
 3d693dc98686f06361ea73494fbc326e *inst/doc/Vignette3.Rmd
-35bdbeacfdc96263de3a2476cd206f25 *inst/doc/Vignette3.html
+99d8458ed34644ade79aa4fb0090606f *inst/doc/Vignette3.html
 ec1773ba371539ab65c22c3d023ec8d6 *man/RIFanalysis-package.Rd
 56acc15a373484b625acefca10351c26 *man/data_by_type.Rd
 2d90dbbf55221e514c5db792847a0bb7 *man/data_no_type.Rd
@@ -73,7 +73,7 @@ bee81024178ad62b37ee015a19d24b77 *man/print.rif_powerlaw_fit.Rd
 b98e9b8d6ea9b0284d626421c2087a06 *man/print.rif_zipf_tbl.Rd
 7a9bc624ab3510b8e2303416cc789c4f *man/rif_analysis.Rd
 86c61c4cdb9ec86601c462f757776851 *man/rif_compare_results.Rd
-b31a4969ab7cbc7b3ba9450ea1679a1e *man/rif_compute.Rd
+1fe1c7f3bbc5341cb8ce24bb710437e4 *man/rif_compute.Rd
 19635c28827fe9a669d555782990852f *man/rif_compute_results.Rd
 070702b2cc2a0ed65f83571ca22d59ae *man/rif_fit_bootstrap.Rd
 0b525c6e120193f525d7cbe8dadcf0e7 *man/rif_fit_mle_ks.Rd
@@ -102,7 +102,7 @@ afa2d7a422db7f05e750c385befd7528 *man/rif_zipf.Rd
 f98cf75d98bc695125f10723c1f6ec89 *tests/testthat/test-dpi-defaults.R
 893e6d8b7117a0ae675ad167800f4e08 *tests/testthat/test-export-rif-analysis.R
 2c8316e9959d43989bab77ac95120bfa *tests/testthat/test-rif-fit-bootstrap-manual.R
-033648a387dacef9d0c6f963bc7f93c8 *tests/testthat/test-rif-fit-powerlaw.R
+5085916932dc71f1d8b4bf161f397302 *tests/testthat/test-rif-fit-powerlaw.R
 b5ca7b8cadde0581d2ba8fce2b58fa1b *tests/testthat/test-rif_prepare.R
 3521fff7f373a28a178a8acf2155aed2 *tests/testthat/test-workflow-z3-arguments.R
 ccf95bee4b57054165c4eb82144ea147 *vignettes/Vignette1.Rmd

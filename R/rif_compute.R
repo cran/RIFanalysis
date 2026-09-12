@@ -24,7 +24,7 @@
 #'
 #' res <- rif_analysis(
 #'     data = rif_data,
-#'     no_of_sims = 50,
+#'     no_of_sims = 10,
 #'     bootstrap_engine = "manual"
 #' )
 #'

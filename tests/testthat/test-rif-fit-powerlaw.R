@@ -27,14 +27,22 @@ test_that("rif_fit_powerlaw reproduces the manual group 1 reference fit", {
         tolerance = 1e-6
     )
 
+    boot_summary <- unname(unlist(
+        fit$df_boot[c(
+            "alfa", "sd_alfa", "Xmin", "sd_xmin",
+            "ntail", "sd_ntail", "Stat", "sd_stat"
+        )]
+    ))
+    expected_boot_summary <- c(
+        2.350, 0.627, 295.56, 54.945, 6.56, 0.821, 0.244, 0.05
+    )
+
+    # R builds without long-double support can differ by one unit in the
+    # final reported decimal for sd_alfa (0.628 instead of 0.627).
+    expect_lte(abs(boot_summary[[2]] - expected_boot_summary[[2]]), 0.0011)
     expect_equal(
-        unname(unlist(
-            fit$df_boot[c(
-                "alfa", "sd_alfa", "Xmin", "sd_xmin",
-                "ntail", "sd_ntail", "Stat", "sd_stat"
-            )]
-        )),
-        c(2.350, 0.627, 295.56, 54.945, 6.56, 0.821, 0.244, 0.05),
+        boot_summary[-2],
+        expected_boot_summary[-2],
         tolerance = 1e-6
     )
 
